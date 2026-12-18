@@ -47,7 +47,7 @@ if(i===0||i===4||i===10){box(g,0,.68,0,.9,.38,.72,i===10?red:lime);for(let j=0;j
 else if(i===1||i===8){box(g,0,.8,0,.8,.45,.8,soil);let sample=new THREE.Mesh(new THREE.SphereGeometry(.24,12,10),mat(0x765334));sample.position.y=1.25;g.add(sample);box(g,.6,.9,0,.2,.8,.2,grey)}
 else if(i===2||i===7){let stem=box(g,0,.85,0,.13,1.2,.13,green);for(let j=0;j<5;j++){let petal=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),j%2?glow:lime);let a=j*Math.PI*2/5;petal.position.set(Math.cos(a)*.42,1.45,Math.sin(a)*.42);petal.scale.set(1,.6,1);g.add(petal)}}
 else if(i===3||i===5){box(g,0,.72,0,1.2,.12,.22,red);box(g,0,1.05,0,.12,.6,.12,grey);if(i===5)box(g,0,1.45,0,2,.1,.5,sand)}
-else if(i===6){box(g,0,.8,0,.25,.9,.25,grey);let sensor=new THREE.Mesh(new SphereGeometry(.3,12,10),glow);sensor.position.y=1.35;g.add(sensor)}
+else if(i===6){box(g,0,.8,0,.25,.9,.25,grey);let sensor=new THREE.Mesh(new THREE.SphereGeometry(.3,12,10),glow);sensor.position.y=1.35;g.add(sensor)}
 else {box(g,0,.9,0,.5,1,.5,soil);let c=new THREE.Mesh(new ConeGeometry(.9,1.1,7),green);c.position.y=1.8;g.add(c)}
 const marker=new THREE.Mesh(new THREE.CylinderGeometry(.68,.68,.035,32),new THREE.MeshStandardMaterial({color:0xc5f36b,transparent:true,opacity:.22,emissive:0x436d24}));marker.position.y=.03;g.add(marker);const num=box(g,0,1.9,0,.55,.34,.08,red);const label=document.createElement('canvas');label.width=128;label.height=64;const ctx=label.getContext('2d');ctx.fillStyle='#fff';ctx.font='bold 42px Arial';ctx.textAlign='center';ctx.fillText(String(i+1).padStart(2,'0'),64,47);const tex=new THREE.CanvasTexture(label);num.material=new THREE.MeshStandardMaterial({map:tex});stations.push({group:g,marker,x,z});}
 spots.forEach((p,i)=>stationModel(i,...p));
